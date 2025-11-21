@@ -1,0 +1,1 @@
+f -> inteiro := [ var x := inteiro com 5 var y := inteiro com 7 var z := inteiro com 0 z := x < y ] ;

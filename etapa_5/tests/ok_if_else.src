@@ -1,0 +1,1 @@
+f -> inteiro := [ var x := inteiro com 1 se ( x < 5 ) [ var y := inteiro com 2 ] senao [ var y := inteiro com 3 ] ] ;

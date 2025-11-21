@@ -1,3 +1,0 @@
-// Teste 5: Erro sintático - falta ponto-e-vírgula final
-var x := inteiro
-;

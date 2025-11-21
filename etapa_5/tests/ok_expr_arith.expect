@@ -1,0 +1,2 @@
+loadI 2 => r
+storeAI r

@@ -3,6 +3,7 @@ int yylex(void);
 void yyerror (char const *mensagem);
 %}
 
+%token TK_TIPO
 %token TK_VAR
 %token TK_SENAO
 %token TK_DECIMAL
@@ -27,12 +28,8 @@ void yyerror (char const *mensagem);
 %%
 
 programa:
-    lista_elementos_opt ';'
-    ;
-
-lista_elementos_opt:
-    /* vazio */
-  | lista_elementos
+  /* vazio */
+  | lista_elementos ';'
   ;
 
 lista_elementos:
@@ -57,6 +54,7 @@ tipo:
 parametros_opt:
     /* vazio */
   | TK_COM lista_parametros
+  | lista_parametros
   ;
 
 lista_parametros:

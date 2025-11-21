@@ -1,0 +1,1735 @@
+Terminals unused in grammar
+
+    TK_TIPO
+    TK_ER
+
+
+Grammar
+
+    0 $accept: programa $end
+
+    1 $@1: ε
+
+    2 programa: $@1 lista_elementos_opt ';'
+
+    3 lista_elementos_opt: ε
+    4                    | lista_elementos
+
+    5 lista_elementos: elemento
+    6                | elemento ',' lista_elementos
+
+    7 elemento: definicao_funcao
+    8         | declaracao_variavel_global
+
+    9 $@2: ε
+
+   10 definicao_funcao: TK_ID TK_SETA tipo parametros_opt $@2 TK_ATRIB bloco_comandos
+
+   11 tipo: TK_DECIMAL
+   12     | TK_INTEIRO
+
+   13 parametros_opt: ε
+   14               | TK_COM lista_parametros
+   15               | lista_parametros
+
+   16 lista_parametros: parametro
+   17                 | lista_parametros ',' parametro
+
+   18 parametro: TK_ID TK_ATRIB tipo
+
+   19 $@3: ε
+
+   20 bloco_comandos: '[' $@3 lista_comandos_opt ']'
+
+   21 lista_comandos_opt: ε
+   22                   | lista_comandos
+
+   23 lista_comandos: comando_simples
+   24               | comando_simples lista_comandos
+
+   25 comando_simples: bloco_comandos
+   26                | declaracao_variavel_local
+   27                | comando_atribuicao
+   28                | chamada_funcao
+   29                | comando_retorno
+   30                | comando_condicional
+   31                | comando_enquanto
+
+   32 declaracao_variavel_global: TK_VAR TK_ID TK_ATRIB tipo
+
+   33 declaracao_variavel_local: TK_VAR TK_ID TK_ATRIB tipo inicializacao_opt
+
+   34 inicializacao_opt: ε
+   35                  | TK_COM literal
+
+   36 literal: TK_LI_INTEIRO
+   37        | TK_LI_DECIMAL
+
+   38 comando_atribuicao: TK_ID TK_ATRIB expressao
+
+   39 chamada_funcao: TK_ID '(' argumentos_opt ')'
+
+   40 argumentos_opt: ε
+   41               | lista_argumentos
+
+   42 lista_argumentos: expressao
+   43                 | expressao ',' lista_argumentos
+
+   44 comando_retorno: TK_RETORNA expressao TK_ATRIB tipo
+
+   45 comando_condicional: TK_SE '(' expressao ')' bloco_comandos senao_opt
+
+   46 senao_opt: ε
+   47          | TK_SENAO bloco_comandos
+
+   48 comando_enquanto: TK_ENQUANTO '(' expressao ')' bloco_comandos
+
+   49 expressao: expressao_or
+
+   50 expressao_or: expressao_and
+   51             | expressao_or '|' expressao_and
+
+   52 expressao_and: expressao_eq
+   53              | expressao_and '&' expressao_eq
+
+   54 expressao_eq: expressao_rel
+   55             | expressao_eq TK_OC_EQ expressao_rel
+   56             | expressao_eq TK_OC_NE expressao_rel
+
+   57 expressao_rel: expressao_add
+   58              | expressao_rel '<' expressao_add
+   59              | expressao_rel '>' expressao_add
+   60              | expressao_rel TK_OC_LE expressao_add
+   61              | expressao_rel TK_OC_GE expressao_add
+
+   62 expressao_add: expressao_mul
+   63              | expressao_add '+' expressao_mul
+   64              | expressao_add '-' expressao_mul
+
+   65 expressao_mul: expressao_unaria
+   66              | expressao_mul '*' expressao_unaria
+   67              | expressao_mul '/' expressao_unaria
+   68              | expressao_mul '%' expressao_unaria
+
+   69 expressao_unaria: expressao_primaria
+   70                 | '!' expressao_unaria
+   71                 | '+' expressao_unaria
+   72                 | '-' expressao_unaria
+
+   73 expressao_primaria: chamada_funcao
+   74                   | literal
+   75                   | TK_ID
+   76                   | '(' expressao ')'
+
+
+Terminals, with rules where they appear
+
+    $end (0) 0
+    '!' (33) 70
+    '%' (37) 68
+    '&' (38) 53
+    '(' (40) 39 45 48 76
+    ')' (41) 39 45 48 76
+    '*' (42) 66
+    '+' (43) 63 71
+    ',' (44) 6 17 43
+    '-' (45) 64 72
+    '/' (47) 67
+    ';' (59) 2
+    '<' (60) 58
+    '>' (62) 59
+    '[' (91) 20
+    ']' (93) 20
+    '|' (124) 51
+    error (256)
+    TK_TIPO (258)
+    TK_VAR (259) 32 33
+    TK_SENAO (260) 47
+    TK_DECIMAL (261) 11
+    TK_SE (262) 45
+    TK_INTEIRO (263) 12
+    TK_ATRIB (264) 10 18 32 33 38 44
+    TK_RETORNA (265) 44
+    TK_SETA (266) 10
+    TK_ENQUANTO (267) 48
+    TK_COM (268) 14 35
+    TK_OC_LE (269) 60
+    TK_OC_GE (270) 61
+    TK_OC_EQ (271) 55
+    TK_OC_NE (272) 56
+    TK_ID <valor_lexico> (273) 10 18 32 33 38 39 75
+    TK_LI_INTEIRO <valor_lexico> (274) 36
+    TK_LI_DECIMAL <valor_lexico> (275) 37
+    TK_ER (276)
+
+
+Nonterminals, with rules where they appear
+
+    $accept (38)
+        on left: 0
+    programa <node> (39)
+        on left: 2
+        on right: 0
+    $@1 (40)
+        on left: 1
+        on right: 2
+    lista_elementos_opt <node> (41)
+        on left: 3 4
+        on right: 2
+    lista_elementos <node> (42)
+        on left: 5 6
+        on right: 4 6
+    elemento <node> (43)
+        on left: 7 8
+        on right: 5 6
+    definicao_funcao <node> (44)
+        on left: 10
+        on right: 7
+    $@2 (45)
+        on left: 9
+        on right: 10
+    tipo <dtype> (46)
+        on left: 11 12
+        on right: 10 18 32 33 44
+    parametros_opt <ptr> (47)
+        on left: 13 14 15
+        on right: 10
+    lista_parametros <ptr> (48)
+        on left: 16 17
+        on right: 14 15 17
+    parametro <ptr> (49)
+        on left: 18
+        on right: 16 17
+    bloco_comandos <node> (50)
+        on left: 20
+        on right: 10 25 45 47 48
+    $@3 (51)
+        on left: 19
+        on right: 20
+    lista_comandos_opt <node> (52)
+        on left: 21 22
+        on right: 20
+    lista_comandos <node> (53)
+        on left: 23 24
+        on right: 22 24
+    comando_simples <node> (54)
+        on left: 25 26 27 28 29 30 31
+        on right: 23 24
+    declaracao_variavel_global <node> (55)
+        on left: 32
+        on right: 8
+    declaracao_variavel_local <node> (56)
+        on left: 33
+        on right: 26
+    inicializacao_opt <node> (57)
+        on left: 34 35
+        on right: 33
+    literal <node> (58)
+        on left: 36 37
+        on right: 35 74
+    comando_atribuicao <node> (59)
+        on left: 38
+        on right: 27
+    chamada_funcao <node> (60)
+        on left: 39
+        on right: 28 73
+    argumentos_opt <ptr> (61)
+        on left: 40 41
+        on right: 39
+    lista_argumentos <ptr> (62)
+        on left: 42 43
+        on right: 41 43
+    comando_retorno <node> (63)
+        on left: 44
+        on right: 29
+    comando_condicional <node> (64)
+        on left: 45
+        on right: 30
+    senao_opt <node> (65)
+        on left: 46 47
+        on right: 45
+    comando_enquanto <node> (66)
+        on left: 48
+        on right: 31
+    expressao <node> (67)
+        on left: 49
+        on right: 38 42 43 44 45 48 76
+    expressao_or <node> (68)
+        on left: 50 51
+        on right: 49 51
+    expressao_and <node> (69)
+        on left: 52 53
+        on right: 50 51 53
+    expressao_eq <node> (70)
+        on left: 54 55 56
+        on right: 52 53 55 56
+    expressao_rel <node> (71)
+        on left: 57 58 59 60 61
+        on right: 54 55 56 58 59 60 61
+    expressao_add <node> (72)
+        on left: 62 63 64
+        on right: 57 58 59 60 61 63 64
+    expressao_mul <node> (73)
+        on left: 65 66 67 68
+        on right: 62 63 64 66 67 68
+    expressao_unaria <node> (74)
+        on left: 69 70 71 72
+        on right: 65 66 67 68 70 71 72
+    expressao_primaria <node> (75)
+        on left: 73 74 75 76
+        on right: 69
+
+
+State 0
+
+    0 $accept: • programa $end
+
+    $default  reduce using rule 1 ($@1)
+
+    programa  go to state 1
+    $@1       go to state 2
+
+
+State 1
+
+    0 $accept: programa • $end
+
+    $end  shift, and go to state 3
+
+
+State 2
+
+    2 programa: $@1 • lista_elementos_opt ';'
+
+    TK_VAR  shift, and go to state 4
+    TK_ID   shift, and go to state 5
+
+    $default  reduce using rule 3 (lista_elementos_opt)
+
+    lista_elementos_opt         go to state 6
+    lista_elementos             go to state 7
+    elemento                    go to state 8
+    definicao_funcao            go to state 9
+    declaracao_variavel_global  go to state 10
+
+
+State 3
+
+    0 $accept: programa $end •
+
+    $default  accept
+
+
+State 4
+
+   32 declaracao_variavel_global: TK_VAR • TK_ID TK_ATRIB tipo
+
+    TK_ID  shift, and go to state 11
+
+
+State 5
+
+   10 definicao_funcao: TK_ID • TK_SETA tipo parametros_opt $@2 TK_ATRIB bloco_comandos
+
+    TK_SETA  shift, and go to state 12
+
+
+State 6
+
+    2 programa: $@1 lista_elementos_opt • ';'
+
+    ';'  shift, and go to state 13
+
+
+State 7
+
+    4 lista_elementos_opt: lista_elementos •
+
+    $default  reduce using rule 4 (lista_elementos_opt)
+
+
+State 8
+
+    5 lista_elementos: elemento •
+    6                | elemento • ',' lista_elementos
+
+    ','  shift, and go to state 14
+
+    $default  reduce using rule 5 (lista_elementos)
+
+
+State 9
+
+    7 elemento: definicao_funcao •
+
+    $default  reduce using rule 7 (elemento)
+
+
+State 10
+
+    8 elemento: declaracao_variavel_global •
+
+    $default  reduce using rule 8 (elemento)
+
+
+State 11
+
+   32 declaracao_variavel_global: TK_VAR TK_ID • TK_ATRIB tipo
+
+    TK_ATRIB  shift, and go to state 15
+
+
+State 12
+
+   10 definicao_funcao: TK_ID TK_SETA • tipo parametros_opt $@2 TK_ATRIB bloco_comandos
+
+    TK_DECIMAL  shift, and go to state 16
+    TK_INTEIRO  shift, and go to state 17
+
+    tipo  go to state 18
+
+
+State 13
+
+    2 programa: $@1 lista_elementos_opt ';' •
+
+    $default  reduce using rule 2 (programa)
+
+
+State 14
+
+    6 lista_elementos: elemento ',' • lista_elementos
+
+    TK_VAR  shift, and go to state 4
+    TK_ID   shift, and go to state 5
+
+    lista_elementos             go to state 19
+    elemento                    go to state 8
+    definicao_funcao            go to state 9
+    declaracao_variavel_global  go to state 10
+
+
+State 15
+
+   32 declaracao_variavel_global: TK_VAR TK_ID TK_ATRIB • tipo
+
+    TK_DECIMAL  shift, and go to state 16
+    TK_INTEIRO  shift, and go to state 17
+
+    tipo  go to state 20
+
+
+State 16
+
+   11 tipo: TK_DECIMAL •
+
+    $default  reduce using rule 11 (tipo)
+
+
+State 17
+
+   12 tipo: TK_INTEIRO •
+
+    $default  reduce using rule 12 (tipo)
+
+
+State 18
+
+   10 definicao_funcao: TK_ID TK_SETA tipo • parametros_opt $@2 TK_ATRIB bloco_comandos
+
+    TK_COM  shift, and go to state 21
+    TK_ID   shift, and go to state 22
+
+    $default  reduce using rule 13 (parametros_opt)
+
+    parametros_opt    go to state 23
+    lista_parametros  go to state 24
+    parametro         go to state 25
+
+
+State 19
+
+    6 lista_elementos: elemento ',' lista_elementos •
+
+    $default  reduce using rule 6 (lista_elementos)
+
+
+State 20
+
+   32 declaracao_variavel_global: TK_VAR TK_ID TK_ATRIB tipo •
+
+    $default  reduce using rule 32 (declaracao_variavel_global)
+
+
+State 21
+
+   14 parametros_opt: TK_COM • lista_parametros
+
+    TK_ID  shift, and go to state 22
+
+    lista_parametros  go to state 26
+    parametro         go to state 25
+
+
+State 22
+
+   18 parametro: TK_ID • TK_ATRIB tipo
+
+    TK_ATRIB  shift, and go to state 27
+
+
+State 23
+
+   10 definicao_funcao: TK_ID TK_SETA tipo parametros_opt • $@2 TK_ATRIB bloco_comandos
+
+    $default  reduce using rule 9 ($@2)
+
+    $@2  go to state 28
+
+
+State 24
+
+   15 parametros_opt: lista_parametros •
+   17 lista_parametros: lista_parametros • ',' parametro
+
+    ','  shift, and go to state 29
+
+    $default  reduce using rule 15 (parametros_opt)
+
+
+State 25
+
+   16 lista_parametros: parametro •
+
+    $default  reduce using rule 16 (lista_parametros)
+
+
+State 26
+
+   14 parametros_opt: TK_COM lista_parametros •
+   17 lista_parametros: lista_parametros • ',' parametro
+
+    ','  shift, and go to state 29
+
+    $default  reduce using rule 14 (parametros_opt)
+
+
+State 27
+
+   18 parametro: TK_ID TK_ATRIB • tipo
+
+    TK_DECIMAL  shift, and go to state 16
+    TK_INTEIRO  shift, and go to state 17
+
+    tipo  go to state 30
+
+
+State 28
+
+   10 definicao_funcao: TK_ID TK_SETA tipo parametros_opt $@2 • TK_ATRIB bloco_comandos
+
+    TK_ATRIB  shift, and go to state 31
+
+
+State 29
+
+   17 lista_parametros: lista_parametros ',' • parametro
+
+    TK_ID  shift, and go to state 22
+
+    parametro  go to state 32
+
+
+State 30
+
+   18 parametro: TK_ID TK_ATRIB tipo •
+
+    $default  reduce using rule 18 (parametro)
+
+
+State 31
+
+   10 definicao_funcao: TK_ID TK_SETA tipo parametros_opt $@2 TK_ATRIB • bloco_comandos
+
+    '['  shift, and go to state 33
+
+    bloco_comandos  go to state 34
+
+
+State 32
+
+   17 lista_parametros: lista_parametros ',' parametro •
+
+    $default  reduce using rule 17 (lista_parametros)
+
+
+State 33
+
+   20 bloco_comandos: '[' • $@3 lista_comandos_opt ']'
+
+    $default  reduce using rule 19 ($@3)
+
+    $@3  go to state 35
+
+
+State 34
+
+   10 definicao_funcao: TK_ID TK_SETA tipo parametros_opt $@2 TK_ATRIB bloco_comandos •
+
+    $default  reduce using rule 10 (definicao_funcao)
+
+
+State 35
+
+   20 bloco_comandos: '[' $@3 • lista_comandos_opt ']'
+
+    TK_VAR       shift, and go to state 36
+    TK_SE        shift, and go to state 37
+    TK_RETORNA   shift, and go to state 38
+    TK_ENQUANTO  shift, and go to state 39
+    TK_ID        shift, and go to state 40
+    '['          shift, and go to state 33
+
+    $default  reduce using rule 21 (lista_comandos_opt)
+
+    bloco_comandos             go to state 41
+    lista_comandos_opt         go to state 42
+    lista_comandos             go to state 43
+    comando_simples            go to state 44
+    declaracao_variavel_local  go to state 45
+    comando_atribuicao         go to state 46
+    chamada_funcao             go to state 47
+    comando_retorno            go to state 48
+    comando_condicional        go to state 49
+    comando_enquanto           go to state 50
+
+
+State 36
+
+   33 declaracao_variavel_local: TK_VAR • TK_ID TK_ATRIB tipo inicializacao_opt
+
+    TK_ID  shift, and go to state 51
+
+
+State 37
+
+   45 comando_condicional: TK_SE • '(' expressao ')' bloco_comandos senao_opt
+
+    '('  shift, and go to state 52
+
+
+State 38
+
+   44 comando_retorno: TK_RETORNA • expressao TK_ATRIB tipo
+
+    TK_ID          shift, and go to state 53
+    TK_LI_INTEIRO  shift, and go to state 54
+    TK_LI_DECIMAL  shift, and go to state 55
+    '('            shift, and go to state 56
+    '+'            shift, and go to state 57
+    '-'            shift, and go to state 58
+    '!'            shift, and go to state 59
+
+    literal             go to state 60
+    chamada_funcao      go to state 61
+    expressao           go to state 62
+    expressao_or        go to state 63
+    expressao_and       go to state 64
+    expressao_eq        go to state 65
+    expressao_rel       go to state 66
+    expressao_add       go to state 67
+    expressao_mul       go to state 68
+    expressao_unaria    go to state 69
+    expressao_primaria  go to state 70
+
+
+State 39
+
+   48 comando_enquanto: TK_ENQUANTO • '(' expressao ')' bloco_comandos
+
+    '('  shift, and go to state 71
+
+
+State 40
+
+   38 comando_atribuicao: TK_ID • TK_ATRIB expressao
+   39 chamada_funcao: TK_ID • '(' argumentos_opt ')'
+
+    TK_ATRIB  shift, and go to state 72
+    '('       shift, and go to state 73
+
+
+State 41
+
+   25 comando_simples: bloco_comandos •
+
+    $default  reduce using rule 25 (comando_simples)
+
+
+State 42
+
+   20 bloco_comandos: '[' $@3 lista_comandos_opt • ']'
+
+    ']'  shift, and go to state 74
+
+
+State 43
+
+   22 lista_comandos_opt: lista_comandos •
+
+    $default  reduce using rule 22 (lista_comandos_opt)
+
+
+State 44
+
+   23 lista_comandos: comando_simples •
+   24               | comando_simples • lista_comandos
+
+    TK_VAR       shift, and go to state 36
+    TK_SE        shift, and go to state 37
+    TK_RETORNA   shift, and go to state 38
+    TK_ENQUANTO  shift, and go to state 39
+    TK_ID        shift, and go to state 40
+    '['          shift, and go to state 33
+
+    $default  reduce using rule 23 (lista_comandos)
+
+    bloco_comandos             go to state 41
+    lista_comandos             go to state 75
+    comando_simples            go to state 44
+    declaracao_variavel_local  go to state 45
+    comando_atribuicao         go to state 46
+    chamada_funcao             go to state 47
+    comando_retorno            go to state 48
+    comando_condicional        go to state 49
+    comando_enquanto           go to state 50
+
+
+State 45
+
+   26 comando_simples: declaracao_variavel_local •
+
+    $default  reduce using rule 26 (comando_simples)
+
+
+State 46
+
+   27 comando_simples: comando_atribuicao •
+
+    $default  reduce using rule 27 (comando_simples)
+
+
+State 47
+
+   28 comando_simples: chamada_funcao •
+
+    $default  reduce using rule 28 (comando_simples)
+
+
+State 48
+
+   29 comando_simples: comando_retorno •
+
+    $default  reduce using rule 29 (comando_simples)
+
+
+State 49
+
+   30 comando_simples: comando_condicional •
+
+    $default  reduce using rule 30 (comando_simples)
+
+
+State 50
+
+   31 comando_simples: comando_enquanto •
+
+    $default  reduce using rule 31 (comando_simples)
+
+
+State 51
+
+   33 declaracao_variavel_local: TK_VAR TK_ID • TK_ATRIB tipo inicializacao_opt
+
+    TK_ATRIB  shift, and go to state 76
+
+
+State 52
+
+   45 comando_condicional: TK_SE '(' • expressao ')' bloco_comandos senao_opt
+
+    TK_ID          shift, and go to state 53
+    TK_LI_INTEIRO  shift, and go to state 54
+    TK_LI_DECIMAL  shift, and go to state 55
+    '('            shift, and go to state 56
+    '+'            shift, and go to state 57
+    '-'            shift, and go to state 58
+    '!'            shift, and go to state 59
+
+    literal             go to state 60
+    chamada_funcao      go to state 61
+    expressao           go to state 77
+    expressao_or        go to state 63
+    expressao_and       go to state 64
+    expressao_eq        go to state 65
+    expressao_rel       go to state 66
+    expressao_add       go to state 67
+    expressao_mul       go to state 68
+    expressao_unaria    go to state 69
+    expressao_primaria  go to state 70
+
+
+State 53
+
+   39 chamada_funcao: TK_ID • '(' argumentos_opt ')'
+   75 expressao_primaria: TK_ID •
+
+    '('  shift, and go to state 73
+
+    $default  reduce using rule 75 (expressao_primaria)
+
+
+State 54
+
+   36 literal: TK_LI_INTEIRO •
+
+    $default  reduce using rule 36 (literal)
+
+
+State 55
+
+   37 literal: TK_LI_DECIMAL •
+
+    $default  reduce using rule 37 (literal)
+
+
+State 56
+
+   76 expressao_primaria: '(' • expressao ')'
+
+    TK_ID          shift, and go to state 53
+    TK_LI_INTEIRO  shift, and go to state 54
+    TK_LI_DECIMAL  shift, and go to state 55
+    '('            shift, and go to state 56
+    '+'            shift, and go to state 57
+    '-'            shift, and go to state 58
+    '!'            shift, and go to state 59
+
+    literal             go to state 60
+    chamada_funcao      go to state 61
+    expressao           go to state 78
+    expressao_or        go to state 63
+    expressao_and       go to state 64
+    expressao_eq        go to state 65
+    expressao_rel       go to state 66
+    expressao_add       go to state 67
+    expressao_mul       go to state 68
+    expressao_unaria    go to state 69
+    expressao_primaria  go to state 70
+
+
+State 57
+
+   71 expressao_unaria: '+' • expressao_unaria
+
+    TK_ID          shift, and go to state 53
+    TK_LI_INTEIRO  shift, and go to state 54
+    TK_LI_DECIMAL  shift, and go to state 55
+    '('            shift, and go to state 56
+    '+'            shift, and go to state 57
+    '-'            shift, and go to state 58
+    '!'            shift, and go to state 59
+
+    literal             go to state 60
+    chamada_funcao      go to state 61
+    expressao_unaria    go to state 79
+    expressao_primaria  go to state 70
+
+
+State 58
+
+   72 expressao_unaria: '-' • expressao_unaria
+
+    TK_ID          shift, and go to state 53
+    TK_LI_INTEIRO  shift, and go to state 54
+    TK_LI_DECIMAL  shift, and go to state 55
+    '('            shift, and go to state 56
+    '+'            shift, and go to state 57
+    '-'            shift, and go to state 58
+    '!'            shift, and go to state 59
+
+    literal             go to state 60
+    chamada_funcao      go to state 61
+    expressao_unaria    go to state 80
+    expressao_primaria  go to state 70
+
+
+State 59
+
+   70 expressao_unaria: '!' • expressao_unaria
+
+    TK_ID          shift, and go to state 53
+    TK_LI_INTEIRO  shift, and go to state 54
+    TK_LI_DECIMAL  shift, and go to state 55
+    '('            shift, and go to state 56
+    '+'            shift, and go to state 57
+    '-'            shift, and go to state 58
+    '!'            shift, and go to state 59
+
+    literal             go to state 60
+    chamada_funcao      go to state 61
+    expressao_unaria    go to state 81
+    expressao_primaria  go to state 70
+
+
+State 60
+
+   74 expressao_primaria: literal •
+
+    $default  reduce using rule 74 (expressao_primaria)
+
+
+State 61
+
+   73 expressao_primaria: chamada_funcao •
+
+    $default  reduce using rule 73 (expressao_primaria)
+
+
+State 62
+
+   44 comando_retorno: TK_RETORNA expressao • TK_ATRIB tipo
+
+    TK_ATRIB  shift, and go to state 82
+
+
+State 63
+
+   49 expressao: expressao_or •
+   51 expressao_or: expressao_or • '|' expressao_and
+
+    '|'  shift, and go to state 83
+
+    $default  reduce using rule 49 (expressao)
+
+
+State 64
+
+   50 expressao_or: expressao_and •
+   53 expressao_and: expressao_and • '&' expressao_eq
+
+    '&'  shift, and go to state 84
+
+    $default  reduce using rule 50 (expressao_or)
+
+
+State 65
+
+   52 expressao_and: expressao_eq •
+   55 expressao_eq: expressao_eq • TK_OC_EQ expressao_rel
+   56             | expressao_eq • TK_OC_NE expressao_rel
+
+    TK_OC_EQ  shift, and go to state 85
+    TK_OC_NE  shift, and go to state 86
+
+    $default  reduce using rule 52 (expressao_and)
+
+
+State 66
+
+   54 expressao_eq: expressao_rel •
+   58 expressao_rel: expressao_rel • '<' expressao_add
+   59              | expressao_rel • '>' expressao_add
+   60              | expressao_rel • TK_OC_LE expressao_add
+   61              | expressao_rel • TK_OC_GE expressao_add
+
+    TK_OC_LE  shift, and go to state 87
+    TK_OC_GE  shift, and go to state 88
+    '<'       shift, and go to state 89
+    '>'       shift, and go to state 90
+
+    $default  reduce using rule 54 (expressao_eq)
+
+
+State 67
+
+   57 expressao_rel: expressao_add •
+   63 expressao_add: expressao_add • '+' expressao_mul
+   64              | expressao_add • '-' expressao_mul
+
+    '+'  shift, and go to state 91
+    '-'  shift, and go to state 92
+
+    $default  reduce using rule 57 (expressao_rel)
+
+
+State 68
+
+   62 expressao_add: expressao_mul •
+   66 expressao_mul: expressao_mul • '*' expressao_unaria
+   67              | expressao_mul • '/' expressao_unaria
+   68              | expressao_mul • '%' expressao_unaria
+
+    '*'  shift, and go to state 93
+    '/'  shift, and go to state 94
+    '%'  shift, and go to state 95
+
+    $default  reduce using rule 62 (expressao_add)
+
+
+State 69
+
+   65 expressao_mul: expressao_unaria •
+
+    $default  reduce using rule 65 (expressao_mul)
+
+
+State 70
+
+   69 expressao_unaria: expressao_primaria •
+
+    $default  reduce using rule 69 (expressao_unaria)
+
+
+State 71
+
+   48 comando_enquanto: TK_ENQUANTO '(' • expressao ')' bloco_comandos
+
+    TK_ID          shift, and go to state 53
+    TK_LI_INTEIRO  shift, and go to state 54
+    TK_LI_DECIMAL  shift, and go to state 55
+    '('            shift, and go to state 56
+    '+'            shift, and go to state 57
+    '-'            shift, and go to state 58
+    '!'            shift, and go to state 59
+
+    literal             go to state 60
+    chamada_funcao      go to state 61
+    expressao           go to state 96
+    expressao_or        go to state 63
+    expressao_and       go to state 64
+    expressao_eq        go to state 65
+    expressao_rel       go to state 66
+    expressao_add       go to state 67
+    expressao_mul       go to state 68
+    expressao_unaria    go to state 69
+    expressao_primaria  go to state 70
+
+
+State 72
+
+   38 comando_atribuicao: TK_ID TK_ATRIB • expressao
+
+    TK_ID          shift, and go to state 53
+    TK_LI_INTEIRO  shift, and go to state 54
+    TK_LI_DECIMAL  shift, and go to state 55
+    '('            shift, and go to state 56
+    '+'            shift, and go to state 57
+    '-'            shift, and go to state 58
+    '!'            shift, and go to state 59
+
+    literal             go to state 60
+    chamada_funcao      go to state 61
+    expressao           go to state 97
+    expressao_or        go to state 63
+    expressao_and       go to state 64
+    expressao_eq        go to state 65
+    expressao_rel       go to state 66
+    expressao_add       go to state 67
+    expressao_mul       go to state 68
+    expressao_unaria    go to state 69
+    expressao_primaria  go to state 70
+
+
+State 73
+
+   39 chamada_funcao: TK_ID '(' • argumentos_opt ')'
+
+    TK_ID          shift, and go to state 53
+    TK_LI_INTEIRO  shift, and go to state 54
+    TK_LI_DECIMAL  shift, and go to state 55
+    '('            shift, and go to state 56
+    '+'            shift, and go to state 57
+    '-'            shift, and go to state 58
+    '!'            shift, and go to state 59
+
+    $default  reduce using rule 40 (argumentos_opt)
+
+    literal             go to state 60
+    chamada_funcao      go to state 61
+    argumentos_opt      go to state 98
+    lista_argumentos    go to state 99
+    expressao           go to state 100
+    expressao_or        go to state 63
+    expressao_and       go to state 64
+    expressao_eq        go to state 65
+    expressao_rel       go to state 66
+    expressao_add       go to state 67
+    expressao_mul       go to state 68
+    expressao_unaria    go to state 69
+    expressao_primaria  go to state 70
+
+
+State 74
+
+   20 bloco_comandos: '[' $@3 lista_comandos_opt ']' •
+
+    $default  reduce using rule 20 (bloco_comandos)
+
+
+State 75
+
+   24 lista_comandos: comando_simples lista_comandos •
+
+    $default  reduce using rule 24 (lista_comandos)
+
+
+State 76
+
+   33 declaracao_variavel_local: TK_VAR TK_ID TK_ATRIB • tipo inicializacao_opt
+
+    TK_DECIMAL  shift, and go to state 16
+    TK_INTEIRO  shift, and go to state 17
+
+    tipo  go to state 101
+
+
+State 77
+
+   45 comando_condicional: TK_SE '(' expressao • ')' bloco_comandos senao_opt
+
+    ')'  shift, and go to state 102
+
+
+State 78
+
+   76 expressao_primaria: '(' expressao • ')'
+
+    ')'  shift, and go to state 103
+
+
+State 79
+
+   71 expressao_unaria: '+' expressao_unaria •
+
+    $default  reduce using rule 71 (expressao_unaria)
+
+
+State 80
+
+   72 expressao_unaria: '-' expressao_unaria •
+
+    $default  reduce using rule 72 (expressao_unaria)
+
+
+State 81
+
+   70 expressao_unaria: '!' expressao_unaria •
+
+    $default  reduce using rule 70 (expressao_unaria)
+
+
+State 82
+
+   44 comando_retorno: TK_RETORNA expressao TK_ATRIB • tipo
+
+    TK_DECIMAL  shift, and go to state 16
+    TK_INTEIRO  shift, and go to state 17
+
+    tipo  go to state 104
+
+
+State 83
+
+   51 expressao_or: expressao_or '|' • expressao_and
+
+    TK_ID          shift, and go to state 53
+    TK_LI_INTEIRO  shift, and go to state 54
+    TK_LI_DECIMAL  shift, and go to state 55
+    '('            shift, and go to state 56
+    '+'            shift, and go to state 57
+    '-'            shift, and go to state 58
+    '!'            shift, and go to state 59
+
+    literal             go to state 60
+    chamada_funcao      go to state 61
+    expressao_and       go to state 105
+    expressao_eq        go to state 65
+    expressao_rel       go to state 66
+    expressao_add       go to state 67
+    expressao_mul       go to state 68
+    expressao_unaria    go to state 69
+    expressao_primaria  go to state 70
+
+
+State 84
+
+   53 expressao_and: expressao_and '&' • expressao_eq
+
+    TK_ID          shift, and go to state 53
+    TK_LI_INTEIRO  shift, and go to state 54
+    TK_LI_DECIMAL  shift, and go to state 55
+    '('            shift, and go to state 56
+    '+'            shift, and go to state 57
+    '-'            shift, and go to state 58
+    '!'            shift, and go to state 59
+
+    literal             go to state 60
+    chamada_funcao      go to state 61
+    expressao_eq        go to state 106
+    expressao_rel       go to state 66
+    expressao_add       go to state 67
+    expressao_mul       go to state 68
+    expressao_unaria    go to state 69
+    expressao_primaria  go to state 70
+
+
+State 85
+
+   55 expressao_eq: expressao_eq TK_OC_EQ • expressao_rel
+
+    TK_ID          shift, and go to state 53
+    TK_LI_INTEIRO  shift, and go to state 54
+    TK_LI_DECIMAL  shift, and go to state 55
+    '('            shift, and go to state 56
+    '+'            shift, and go to state 57
+    '-'            shift, and go to state 58
+    '!'            shift, and go to state 59
+
+    literal             go to state 60
+    chamada_funcao      go to state 61
+    expressao_rel       go to state 107
+    expressao_add       go to state 67
+    expressao_mul       go to state 68
+    expressao_unaria    go to state 69
+    expressao_primaria  go to state 70
+
+
+State 86
+
+   56 expressao_eq: expressao_eq TK_OC_NE • expressao_rel
+
+    TK_ID          shift, and go to state 53
+    TK_LI_INTEIRO  shift, and go to state 54
+    TK_LI_DECIMAL  shift, and go to state 55
+    '('            shift, and go to state 56
+    '+'            shift, and go to state 57
+    '-'            shift, and go to state 58
+    '!'            shift, and go to state 59
+
+    literal             go to state 60
+    chamada_funcao      go to state 61
+    expressao_rel       go to state 108
+    expressao_add       go to state 67
+    expressao_mul       go to state 68
+    expressao_unaria    go to state 69
+    expressao_primaria  go to state 70
+
+
+State 87
+
+   60 expressao_rel: expressao_rel TK_OC_LE • expressao_add
+
+    TK_ID          shift, and go to state 53
+    TK_LI_INTEIRO  shift, and go to state 54
+    TK_LI_DECIMAL  shift, and go to state 55
+    '('            shift, and go to state 56
+    '+'            shift, and go to state 57
+    '-'            shift, and go to state 58
+    '!'            shift, and go to state 59
+
+    literal             go to state 60
+    chamada_funcao      go to state 61
+    expressao_add       go to state 109
+    expressao_mul       go to state 68
+    expressao_unaria    go to state 69
+    expressao_primaria  go to state 70
+
+
+State 88
+
+   61 expressao_rel: expressao_rel TK_OC_GE • expressao_add
+
+    TK_ID          shift, and go to state 53
+    TK_LI_INTEIRO  shift, and go to state 54
+    TK_LI_DECIMAL  shift, and go to state 55
+    '('            shift, and go to state 56
+    '+'            shift, and go to state 57
+    '-'            shift, and go to state 58
+    '!'            shift, and go to state 59
+
+    literal             go to state 60
+    chamada_funcao      go to state 61
+    expressao_add       go to state 110
+    expressao_mul       go to state 68
+    expressao_unaria    go to state 69
+    expressao_primaria  go to state 70
+
+
+State 89
+
+   58 expressao_rel: expressao_rel '<' • expressao_add
+
+    TK_ID          shift, and go to state 53
+    TK_LI_INTEIRO  shift, and go to state 54
+    TK_LI_DECIMAL  shift, and go to state 55
+    '('            shift, and go to state 56
+    '+'            shift, and go to state 57
+    '-'            shift, and go to state 58
+    '!'            shift, and go to state 59
+
+    literal             go to state 60
+    chamada_funcao      go to state 61
+    expressao_add       go to state 111
+    expressao_mul       go to state 68
+    expressao_unaria    go to state 69
+    expressao_primaria  go to state 70
+
+
+State 90
+
+   59 expressao_rel: expressao_rel '>' • expressao_add
+
+    TK_ID          shift, and go to state 53
+    TK_LI_INTEIRO  shift, and go to state 54
+    TK_LI_DECIMAL  shift, and go to state 55
+    '('            shift, and go to state 56
+    '+'            shift, and go to state 57
+    '-'            shift, and go to state 58
+    '!'            shift, and go to state 59
+
+    literal             go to state 60
+    chamada_funcao      go to state 61
+    expressao_add       go to state 112
+    expressao_mul       go to state 68
+    expressao_unaria    go to state 69
+    expressao_primaria  go to state 70
+
+
+State 91
+
+   63 expressao_add: expressao_add '+' • expressao_mul
+
+    TK_ID          shift, and go to state 53
+    TK_LI_INTEIRO  shift, and go to state 54
+    TK_LI_DECIMAL  shift, and go to state 55
+    '('            shift, and go to state 56
+    '+'            shift, and go to state 57
+    '-'            shift, and go to state 58
+    '!'            shift, and go to state 59
+
+    literal             go to state 60
+    chamada_funcao      go to state 61
+    expressao_mul       go to state 113
+    expressao_unaria    go to state 69
+    expressao_primaria  go to state 70
+
+
+State 92
+
+   64 expressao_add: expressao_add '-' • expressao_mul
+
+    TK_ID          shift, and go to state 53
+    TK_LI_INTEIRO  shift, and go to state 54
+    TK_LI_DECIMAL  shift, and go to state 55
+    '('            shift, and go to state 56
+    '+'            shift, and go to state 57
+    '-'            shift, and go to state 58
+    '!'            shift, and go to state 59
+
+    literal             go to state 60
+    chamada_funcao      go to state 61
+    expressao_mul       go to state 114
+    expressao_unaria    go to state 69
+    expressao_primaria  go to state 70
+
+
+State 93
+
+   66 expressao_mul: expressao_mul '*' • expressao_unaria
+
+    TK_ID          shift, and go to state 53
+    TK_LI_INTEIRO  shift, and go to state 54
+    TK_LI_DECIMAL  shift, and go to state 55
+    '('            shift, and go to state 56
+    '+'            shift, and go to state 57
+    '-'            shift, and go to state 58
+    '!'            shift, and go to state 59
+
+    literal             go to state 60
+    chamada_funcao      go to state 61
+    expressao_unaria    go to state 115
+    expressao_primaria  go to state 70
+
+
+State 94
+
+   67 expressao_mul: expressao_mul '/' • expressao_unaria
+
+    TK_ID          shift, and go to state 53
+    TK_LI_INTEIRO  shift, and go to state 54
+    TK_LI_DECIMAL  shift, and go to state 55
+    '('            shift, and go to state 56
+    '+'            shift, and go to state 57
+    '-'            shift, and go to state 58
+    '!'            shift, and go to state 59
+
+    literal             go to state 60
+    chamada_funcao      go to state 61
+    expressao_unaria    go to state 116
+    expressao_primaria  go to state 70
+
+
+State 95
+
+   68 expressao_mul: expressao_mul '%' • expressao_unaria
+
+    TK_ID          shift, and go to state 53
+    TK_LI_INTEIRO  shift, and go to state 54
+    TK_LI_DECIMAL  shift, and go to state 55
+    '('            shift, and go to state 56
+    '+'            shift, and go to state 57
+    '-'            shift, and go to state 58
+    '!'            shift, and go to state 59
+
+    literal             go to state 60
+    chamada_funcao      go to state 61
+    expressao_unaria    go to state 117
+    expressao_primaria  go to state 70
+
+
+State 96
+
+   48 comando_enquanto: TK_ENQUANTO '(' expressao • ')' bloco_comandos
+
+    ')'  shift, and go to state 118
+
+
+State 97
+
+   38 comando_atribuicao: TK_ID TK_ATRIB expressao •
+
+    $default  reduce using rule 38 (comando_atribuicao)
+
+
+State 98
+
+   39 chamada_funcao: TK_ID '(' argumentos_opt • ')'
+
+    ')'  shift, and go to state 119
+
+
+State 99
+
+   41 argumentos_opt: lista_argumentos •
+
+    $default  reduce using rule 41 (argumentos_opt)
+
+
+State 100
+
+   42 lista_argumentos: expressao •
+   43                 | expressao • ',' lista_argumentos
+
+    ','  shift, and go to state 120
+
+    $default  reduce using rule 42 (lista_argumentos)
+
+
+State 101
+
+   33 declaracao_variavel_local: TK_VAR TK_ID TK_ATRIB tipo • inicializacao_opt
+
+    TK_COM  shift, and go to state 121
+
+    $default  reduce using rule 34 (inicializacao_opt)
+
+    inicializacao_opt  go to state 122
+
+
+State 102
+
+   45 comando_condicional: TK_SE '(' expressao ')' • bloco_comandos senao_opt
+
+    '['  shift, and go to state 33
+
+    bloco_comandos  go to state 123
+
+
+State 103
+
+   76 expressao_primaria: '(' expressao ')' •
+
+    $default  reduce using rule 76 (expressao_primaria)
+
+
+State 104
+
+   44 comando_retorno: TK_RETORNA expressao TK_ATRIB tipo •
+
+    $default  reduce using rule 44 (comando_retorno)
+
+
+State 105
+
+   51 expressao_or: expressao_or '|' expressao_and •
+   53 expressao_and: expressao_and • '&' expressao_eq
+
+    '&'  shift, and go to state 84
+
+    $default  reduce using rule 51 (expressao_or)
+
+
+State 106
+
+   53 expressao_and: expressao_and '&' expressao_eq •
+   55 expressao_eq: expressao_eq • TK_OC_EQ expressao_rel
+   56             | expressao_eq • TK_OC_NE expressao_rel
+
+    TK_OC_EQ  shift, and go to state 85
+    TK_OC_NE  shift, and go to state 86
+
+    $default  reduce using rule 53 (expressao_and)
+
+
+State 107
+
+   55 expressao_eq: expressao_eq TK_OC_EQ expressao_rel •
+   58 expressao_rel: expressao_rel • '<' expressao_add
+   59              | expressao_rel • '>' expressao_add
+   60              | expressao_rel • TK_OC_LE expressao_add
+   61              | expressao_rel • TK_OC_GE expressao_add
+
+    TK_OC_LE  shift, and go to state 87
+    TK_OC_GE  shift, and go to state 88
+    '<'       shift, and go to state 89
+    '>'       shift, and go to state 90
+
+    $default  reduce using rule 55 (expressao_eq)
+
+
+State 108
+
+   56 expressao_eq: expressao_eq TK_OC_NE expressao_rel •
+   58 expressao_rel: expressao_rel • '<' expressao_add
+   59              | expressao_rel • '>' expressao_add
+   60              | expressao_rel • TK_OC_LE expressao_add
+   61              | expressao_rel • TK_OC_GE expressao_add
+
+    TK_OC_LE  shift, and go to state 87
+    TK_OC_GE  shift, and go to state 88
+    '<'       shift, and go to state 89
+    '>'       shift, and go to state 90
+
+    $default  reduce using rule 56 (expressao_eq)
+
+
+State 109
+
+   60 expressao_rel: expressao_rel TK_OC_LE expressao_add •
+   63 expressao_add: expressao_add • '+' expressao_mul
+   64              | expressao_add • '-' expressao_mul
+
+    '+'  shift, and go to state 91
+    '-'  shift, and go to state 92
+
+    $default  reduce using rule 60 (expressao_rel)
+
+
+State 110
+
+   61 expressao_rel: expressao_rel TK_OC_GE expressao_add •
+   63 expressao_add: expressao_add • '+' expressao_mul
+   64              | expressao_add • '-' expressao_mul
+
+    '+'  shift, and go to state 91
+    '-'  shift, and go to state 92
+
+    $default  reduce using rule 61 (expressao_rel)
+
+
+State 111
+
+   58 expressao_rel: expressao_rel '<' expressao_add •
+   63 expressao_add: expressao_add • '+' expressao_mul
+   64              | expressao_add • '-' expressao_mul
+
+    '+'  shift, and go to state 91
+    '-'  shift, and go to state 92
+
+    $default  reduce using rule 58 (expressao_rel)
+
+
+State 112
+
+   59 expressao_rel: expressao_rel '>' expressao_add •
+   63 expressao_add: expressao_add • '+' expressao_mul
+   64              | expressao_add • '-' expressao_mul
+
+    '+'  shift, and go to state 91
+    '-'  shift, and go to state 92
+
+    $default  reduce using rule 59 (expressao_rel)
+
+
+State 113
+
+   63 expressao_add: expressao_add '+' expressao_mul •
+   66 expressao_mul: expressao_mul • '*' expressao_unaria
+   67              | expressao_mul • '/' expressao_unaria
+   68              | expressao_mul • '%' expressao_unaria
+
+    '*'  shift, and go to state 93
+    '/'  shift, and go to state 94
+    '%'  shift, and go to state 95
+
+    $default  reduce using rule 63 (expressao_add)
+
+
+State 114
+
+   64 expressao_add: expressao_add '-' expressao_mul •
+   66 expressao_mul: expressao_mul • '*' expressao_unaria
+   67              | expressao_mul • '/' expressao_unaria
+   68              | expressao_mul • '%' expressao_unaria
+
+    '*'  shift, and go to state 93
+    '/'  shift, and go to state 94
+    '%'  shift, and go to state 95
+
+    $default  reduce using rule 64 (expressao_add)
+
+
+State 115
+
+   66 expressao_mul: expressao_mul '*' expressao_unaria •
+
+    $default  reduce using rule 66 (expressao_mul)
+
+
+State 116
+
+   67 expressao_mul: expressao_mul '/' expressao_unaria •
+
+    $default  reduce using rule 67 (expressao_mul)
+
+
+State 117
+
+   68 expressao_mul: expressao_mul '%' expressao_unaria •
+
+    $default  reduce using rule 68 (expressao_mul)
+
+
+State 118
+
+   48 comando_enquanto: TK_ENQUANTO '(' expressao ')' • bloco_comandos
+
+    '['  shift, and go to state 33
+
+    bloco_comandos  go to state 124
+
+
+State 119
+
+   39 chamada_funcao: TK_ID '(' argumentos_opt ')' •
+
+    $default  reduce using rule 39 (chamada_funcao)
+
+
+State 120
+
+   43 lista_argumentos: expressao ',' • lista_argumentos
+
+    TK_ID          shift, and go to state 53
+    TK_LI_INTEIRO  shift, and go to state 54
+    TK_LI_DECIMAL  shift, and go to state 55
+    '('            shift, and go to state 56
+    '+'            shift, and go to state 57
+    '-'            shift, and go to state 58
+    '!'            shift, and go to state 59
+
+    literal             go to state 60
+    chamada_funcao      go to state 61
+    lista_argumentos    go to state 125
+    expressao           go to state 100
+    expressao_or        go to state 63
+    expressao_and       go to state 64
+    expressao_eq        go to state 65
+    expressao_rel       go to state 66
+    expressao_add       go to state 67
+    expressao_mul       go to state 68
+    expressao_unaria    go to state 69
+    expressao_primaria  go to state 70
+
+
+State 121
+
+   35 inicializacao_opt: TK_COM • literal
+
+    TK_LI_INTEIRO  shift, and go to state 54
+    TK_LI_DECIMAL  shift, and go to state 55
+
+    literal  go to state 126
+
+
+State 122
+
+   33 declaracao_variavel_local: TK_VAR TK_ID TK_ATRIB tipo inicializacao_opt •
+
+    $default  reduce using rule 33 (declaracao_variavel_local)
+
+
+State 123
+
+   45 comando_condicional: TK_SE '(' expressao ')' bloco_comandos • senao_opt
+
+    TK_SENAO  shift, and go to state 127
+
+    $default  reduce using rule 46 (senao_opt)
+
+    senao_opt  go to state 128
+
+
+State 124
+
+   48 comando_enquanto: TK_ENQUANTO '(' expressao ')' bloco_comandos •
+
+    $default  reduce using rule 48 (comando_enquanto)
+
+
+State 125
+
+   43 lista_argumentos: expressao ',' lista_argumentos •
+
+    $default  reduce using rule 43 (lista_argumentos)
+
+
+State 126
+
+   35 inicializacao_opt: TK_COM literal •
+
+    $default  reduce using rule 35 (inicializacao_opt)
+
+
+State 127
+
+   47 senao_opt: TK_SENAO • bloco_comandos
+
+    '['  shift, and go to state 33
+
+    bloco_comandos  go to state 129
+
+
+State 128
+
+   45 comando_condicional: TK_SE '(' expressao ')' bloco_comandos senao_opt •
+
+    $default  reduce using rule 45 (comando_condicional)
+
+
+State 129
+
+   47 senao_opt: TK_SENAO bloco_comandos •
+
+    $default  reduce using rule 47 (senao_opt)

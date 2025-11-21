@@ -16,7 +16,7 @@ HEADERS = $(wildcard *.h) parser.tab.h
 OBJECTS = $(patsubst %.c,%.o,$(C_SOURCES) $(GENERATED_C))
 
 # Arquivos de teste
-TEST_FILES = $(wildcard testes/teste*.txt)
+TEST_FILES = $(wildcard test/*.txt)
 
 # Regra principal
 all: $(TARGET)
@@ -59,10 +59,18 @@ check-parser: $(BISON_SOURCE)
 	fi
 
 # Debug - mostra tokens do scanner
-debug-scanner: lex.yy.c
-	@echo "Compilando scanner para debug..."
-	@$(CC) -DDEBUG_SCANNER -o debug_scanner lex.yy.c -lfl
-	@echo "Execute: echo 'código' | ./debug_scanner"
+debug-scanner:
+	@echo "=== COMPILANDO SCANNER PARA DEBUG ==="
+	@# Gerar o scanner com flex
+	@$(FLEX) $(FLEX_SOURCE)
+	@# Compilar com função main para debug standalone
+	@echo 'int main() { int token; printf("=== DEBUG TOKENS ===\\n"); while((token = yylex()) != 0) { printf("Token: %d, Texto: \"%s\", Linha: %d\\n", token, yytext, yylineno); } return 0; }' >> lex.yy.c
+	@$(CC) $(CFLAGS) -o debug_scanner lex.yy.c -lfl
+	@echo "✓ Scanner de debug compilado!"
+	@echo ""
+	@echo "COMO USAR:"
+	@echo "  make debug-scanner          # Compila o scanner de debug"
+	@echo "  ./debug_scanner < arquivo   # Analisa um arquivo"
 
 # Limpeza
 clean:
@@ -70,7 +78,7 @@ clean:
 
 # Empacotamento para entrega
 package: clean
-	tar czf /tmp/$(TARGET).tgz *.c *.h *.l *.y Makefile 2>/dev/null || tar czf /tmp/$(TARGET).tgz --exclude='testes' --exclude='.git' --exclude='*.tgz' *
+	tar czf /tmp/$(TARGET).tgz *.c *.h *.l *.y Makefile 2>/dev/null || tar czf /tmp/$(TARGET).tgz --exclude='test' --exclude='.git' --exclude='*.tgz' *
 	mv /tmp/$(TARGET).tgz .
 
 # Instalar dependências (Ubuntu/Debian)
